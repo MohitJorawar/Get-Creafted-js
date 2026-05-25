@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Get Crafted</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<header id="main-header" class="scrolled">
+		<div class="navbar-container">
+			<a href="index.html" class="logo">GET <span>CRAFTED</span></a>
+			<nav>
+				<ul class="navbar">
+					<li><a href="index.html#home">Home</a></li>
+					<li><a href="index.html#shop">Shop</a></li>
+					<li><a href="index.html#about">Story</a></li>
+					<li><a href="index.html#contact">Contact</a></li>
+				</ul>
+			</nav>
+			<div class="nav-icons">
+				<button class="icon-btn search-toggle">
+					<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+				</button>
+				<button id="cart-btn" class="icon-btn">
+					<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+					<span id="cart-count">0</span>
+				</button>
+				<button id="admin-btn" class="icon-btn" title="Admin Dashboard">
+					<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+				</button>
+				<button class="hamburger" id="hamburger">
+					<span></span>
+					<span></span>
+					<span></span>
+				</button>
+			</div>
+		</div>
+	</header>
+
+	<main style="padding-top: 100px;">
+		<section id="product-details-container">
+            <!-- Product details injected here by JS -->
+		</section>
+	</main>
+
+	<footer>
+		<div class="footer-grid">
+			<div class="footer-col">
+				<a href="index.html" class="logo" style="color: #fff; margin-bottom: 2rem; display: block;">GET-CRAFTED</a>
+				<p>Bringing the world's finest handmade crafts to your doorstep. Quality, soul, and sustainability in every piece.</p>
+			</div>
+			<div class="footer-col">
+				<h4>Shop</h4>
+				<ul>
+					<li><a href="index.html#shop">New Arrivals</a></li>
+					<li><a href="index.html#shop">Best Sellers</a></li>
+					<li><a href="index.html#shop">Pottery</a></li>
+					<li><a href="index.html#shop">Jewelry</a></li>
+				</ul>
+			</div>
+			<div class="footer-col">
+				<h4>Help</h4>
+				<ul>
+					<li><a href="#">Shipping</a></li>
+					<li><a href="#">Returns</a></li>
+					<li><a href="index.html#contact">Contact</a></li>
+					<li><a href="#">FAQ</a></li>
+				</ul>
+			</div>
+			<div class="footer-col">
+				<h4>Follow Us</h4>
+				<ul>
+					<li><a href="#">Instagram</a></li>
+					<li><a href="#">Pinterest</a></li>
+					<li><a href="#">Twitter</a></li>
+				</ul>
+			</div>
+		</div>
+		<div class="footer-bottom">
+			<p>&copy; 2026 Get Crafted. Designed for Excellence.</p>
+		</div>
+	</footer>
+
+	<!-- Cart Side Modal -->
+	<div id="cart-modal" class="modal">
+		<div class="modal-content">
+			<div class="modal-header">
+				<h3>Your Cart</h3>
+				<button id="close-cart" class="close-modal">&times;</button>
+			</div>
+			<div id="cart-items">
+				<!-- Cart items rendered by JS -->
+			</div>
+			<div class="cart-footer">
+				<div class="cart-total">
+					<span>Total</span>
+					<span>₹<span id="cart-total">0</span></span>
+				</div>
+				<button id="checkout-btn" class="btn btn-primary" style="width: 100%;">Checkout</button>
+			</div>
+		</div>
+	</div>
+
+	<!-- Search Overlay -->
+	<div id="search-overlay" class="search-overlay">
+		<div class="search-container">
+			<button id="close-search" class="close-search">&times;</button>
+			<div class="search-input-wrapper">
+				<input type="text" id="search-input" placeholder="Search our artisan collection..." autocomplete="off">
+			</div>
+		</div>
+	</div>
+
+	<!-- Admin Side Modal -->
+	<div id="admin-modal" class="admin-modal">
+		<div class="admin-modal-content">
+			<div class="modal-header">
+				<h3>Admin Panel</h3>
+				<button id="close-admin" class="close-modal">&times;</button>
+			</div>
+
+			<!-- Verification Screen (Lock) -->
+			<div id="admin-lock" class="admin-lock-screen">
+				<div class="admin-lock-icon">
+					<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+				</div>
+				<h4>Verification Required</h4>
+				<p style="color: #666; font-size: 0.9rem; margin-bottom: 10px;">Enter security passcode to unlock dashboard</p>
+				<input type="password" id="admin-passcode-input" placeholder="••••" maxlength="4" style="text-align: center; letter-spacing: 0.4em; font-size: 1.8rem; width: 150px; padding: 8px; border: 1px solid var(--color-sand); background: var(--color-pearl); border-radius: 4px; outline: none;">
+				<div id="admin-error-msg" style="color: #d9534f; font-size: 0.85rem; display: none; margin-top: 5px;">Invalid passcode, please try again.</div>
+				<button id="admin-verify-btn" class="btn btn-primary" style="width: 100%; margin-top: 15px;">Unlock</button>
+			</div>
+
+			<!-- Unlocked Dashboard -->
+			<div id="admin-dashboard" style="display: none; flex-direction: column; height: calc(100% - 60px);">
+				<div class="admin-tabs" style="margin-bottom: 20px;">
+					<button class="admin-tab-btn active" data-tab="add-product-tab">Add Product</button>
+					<button class="admin-tab-btn" data-tab="manage-products-tab">Manage Products</button>
+					<button class="admin-tab-btn" data-tab="categories-tab">Categories</button>
+					<button class="admin-tab-btn" data-tab="customize-tab">Customize Site</button>
+				</div>
+
+				<!-- Tab 1: Add Product Form -->
+				<div id="add-product-tab" class="admin-tab-content active" style="flex: 1; overflow-y: auto;">
+					<form id="admin-add-product-form" class="admin-form">
+						<div class="admin-form-group">
+							<label for="admin-prod-name">Product Name</label>
+							<input type="text" id="admin-prod-name" required placeholder="e.g., Ceramic Coffee Mug">
+						</div>
+						<div class="admin-form-row">
+							<div class="admin-form-group">
+								<label for="admin-prod-category">Category</label>
+								<select id="admin-prod-category" required>
+									<!-- Dynamically populated -->
+								</select>
+							</div>
+							<div class="admin-form-group">
+								<label for="admin-prod-subcategory">Subcategory</label>
+								<input type="text" id="admin-prod-subcategory" placeholder="e.g., Mugs">
+							</div>
+						</div>
+						<div class="admin-form-row">
+							<div class="admin-form-group">
+								<label for="admin-prod-price">Price (₹)</label>
+								<input type="number" id="admin-prod-price" min="0" required placeholder="e.g., 499">
+							</div>
+							<div class="admin-form-group">
+								<label>Image Source</label>
+								<div class="admin-img-source-toggle">
+									<button type="button" class="admin-toggle-btn active" id="toggle-url-btn">URL Link</button>
+									<button type="button" class="admin-toggle-btn" id="toggle-file-btn">Upload File</button>
+								</div>
+							</div>
+						</div>
+						<div class="admin-form-group" id="prod-img-url-group">
+							<label for="admin-prod-img-url">Image URL</label>
+							<input type="text" id="admin-prod-img-url" placeholder="https://images.unsplash.com/...">
+						</div>
+						<div class="admin-form-group" id="prod-img-file-group" style="display: none;">
+							<label for="admin-prod-img-file">Choose Image</label>
+							<input type="file" id="admin-prod-img-file" accept="image/*" style="border: none; padding: 5px 0;">
+						</div>
+						<div class="admin-form-group">
+							<label for="admin-prod-desc">Description</label>
+							<textarea id="admin-prod-desc" required placeholder="Describe the handcrafted quality, materials, and dimension details..."></textarea>
+						</div>
+						<div class="admin-checkbox-group">
+							<label class="admin-checkbox-label">
+								<input type="checkbox" id="admin-prod-isnew"> Is New Arrival
+							</label>
+							<label class="admin-checkbox-label">
+								<input type="checkbox" id="admin-prod-isbestseller"> Is Best Seller
+							</label>
+						</div>
+						<button type="submit" class="btn btn-primary" style="width: 100%; padding: 1rem;">Publish Product</button>
+					</form>
+				</div>
+
+				<!-- Tab 2: Manage Products List -->
+				<div id="manage-products-tab" class="admin-tab-content" style="flex: 1; overflow-y: auto;">
+					<div id="admin-products-list" style="display: flex; flex-direction: column;">
+						<!-- Dynamically populated -->
+					</div>
+				</div>
+
+				<!-- Tab 3: Categories Management -->
+				<div id="categories-tab" class="admin-tab-content" style="flex: 1; overflow-y: auto;">
+					<div class="admin-form-group" style="margin-bottom: 20px;">
+						<label for="new-cat-name">Add New Category</label>
+						<div style="display: flex; gap: 10px; margin-top: 5px;">
+							<input type="text" id="new-cat-name" placeholder="e.g., Clay Pottery" style="flex: 1; padding: 10px; border: 1px solid var(--color-sand); border-radius: 4px; background: var(--color-pearl); outline: none;">
+							<button type="button" id="admin-add-cat-btn" class="btn btn-primary" style="padding: 0 1.5rem; font-size: 0.85rem;">Add</button>
+						</div>
+					</div>
+					<label style="font-size: 0.85rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: #555; display: block; margin-bottom: 10px;">Store Categories</label>
+					<div id="admin-categories-list" class="admin-category-list">
+						<!-- Dynamically populated -->
+					</div>
+				</div>
+
+				<!-- Tab 4: Customize Site -->
+				<div id="customize-tab" class="admin-tab-content" style="flex: 1; overflow-y: auto;">
+					<div class="admin-form-group" style="margin-bottom: 20px;">
+						<label for="customize-section-select">Select Section to Edit</label>
+						<select id="customize-section-select" style="margin-top: 5px;">
+							<option value="hero">Hero Section</option>
+							<option value="stats">Brand Statistics</option>
+							<option value="arrivals">Newly Arrivals</option>
+							<option value="shop">Explore Collections</option>
+							<option value="story">Story Section</option>
+							<option value="contact">Contact Section</option>
+						</select>
+					</div>
+					<div id="customize-forms-container">
+						<!-- Form injected dynamically based on selection -->
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<!-- Toast Container -->
+	<div class="toast-container" id="toast-container"></div>
+
+	<script src="script.js"></script>
+</body>
+</html>
