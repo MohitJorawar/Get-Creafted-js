@@ -103,7 +103,8 @@ const defaultSectionConfigs = {
         desc: "Discover a curated collection of handmade pottery, jewelry, and home essentials crafted by local artisans with passion and precision.",
         bgImage: "https://tint.creativemarket.com/CJsSisyOCq1ILRxd3oM0rh-Ioo4eYB8WLw9YjyzXlj4/width:1820/height:1214/gravity:ce/rt:fill-down/el:1/preset:cm_watermark_retina/czM6Ly9maWxlcy5jcmVhdGl2ZW1hcmtldC5jb20vaW1hZ2VzL3NjcmVlbnNob3RzL3Byb2R1Y3RzLzcwNi83MDYwLzcwNjA4NzYvY2hsMWdudHlsNjNkbHd5eHNya2lwY3BubHVjbGhuYW9kdmt4cGNjZ3hkZmExYXhocWNlanRtZ3d0Zm93b3Rjcy1vLmpwZw?1710168926",
         btnBgColor: "#D4A373",
-        btnTextColor: "#ffffff"
+        btnTextColor: "#ffffff",
+        bgColor: "#000000"
     },
     stats: {
         bgColor: "#1A1A1A",
@@ -119,18 +120,21 @@ const defaultSectionConfigs = {
     },
     arrivals: {
         title: "Newly Arrivals",
-        desc: "Check out our latest, fresh-off-the-bench handcrafted designs. Available in very limited numbers."
+        desc: "Check out our latest, fresh-off-the-bench handcrafted designs. Available in very limited numbers.",
+        bgColor: "#FCFBF9"
     },
     shop: {
         title: "Explore Collections",
-        desc: "Our pieces are created in small batches to ensure quality and uniqueness. Find the perfect addition to your space."
+        desc: "Our pieces are created in small batches to ensure quality and uniqueness. Find the perfect addition to your space.",
+        bgColor: "#FCFBF9"
     },
     story: {
         tagline: "Since 2026",
         title: "The Soul Behind The Craft",
         desc1: "At Get Crafted, we believe that objects should have a soul. Every bowl, every candle, and every piece of jewelry in our collection is born from a human hand, not a machine.",
         desc2: "Our mission is to sustain traditional craftsmanship while providing modern designs that fit seamlessly into your contemporary lifestyle.",
-        img: "https://images.unsplash.com/photo-1459411552884-841db9b3cc2a?auto=format&fit=crop&w=800&q=80"
+        img: "https://images.unsplash.com/photo-1459411552884-841db9b3cc2a?auto=format&fit=crop&w=800&q=80",
+        bgColor: "#EAE3DE"
     },
     contact: {
         title: "Get in Touch",
@@ -139,7 +143,8 @@ const defaultSectionConfigs = {
         phone: "+91 98765 43210",
         email: "hello@getcrafted.in",
         formTitle: "Write Us a Message",
-        formDesc: "Fill out the form below and we will get back to you within 24 hours."
+        formDesc: "Fill out the form below and we will get back to you within 24 hours.",
+        bgColor: "#EAE3DE"
     }
 };
 
@@ -971,12 +976,14 @@ function processUploadedFile(file) {
 
 function applySectionConfigurations() {
     // 1. Hero
+    const heroSection = document.querySelector('.hero');
     const heroTagline = document.querySelector('.hero-tagline');
     const heroTitle = document.querySelector('.hero-title');
     const heroDesc = document.querySelector('.hero-desc');
     const heroBgImg = document.querySelector('.hero-background img');
     const heroBtnPrimary = document.querySelector('.hero .btn-primary');
 
+    if (heroSection) heroSection.style.backgroundColor = sectionConfigs.hero.bgColor || '#000000';
     if (heroTagline) heroTagline.textContent = sectionConfigs.hero.tagline;
     if (heroTitle) heroTitle.innerHTML = sectionConfigs.hero.title;
     if (heroDesc) heroDesc.textContent = sectionConfigs.hero.desc;
@@ -1012,6 +1019,7 @@ function applySectionConfigurations() {
     // 3. Newly Arrivals
     const arrivalsSection = document.getElementById('newly-arrivals');
     if (arrivalsSection) {
+        arrivalsSection.style.backgroundColor = sectionConfigs.arrivals.bgColor || '#FCFBF9';
         const title = arrivalsSection.querySelector('h2');
         const desc = arrivalsSection.querySelector('p');
         if (title) title.textContent = sectionConfigs.arrivals.title;
@@ -1020,16 +1028,22 @@ function applySectionConfigurations() {
 
     // 4. Explore Collections
     const shopHeader = document.getElementById('shop');
+    const shopSection = document.querySelector('.shop-section');
     if (shopHeader) {
+        shopHeader.style.backgroundColor = sectionConfigs.shop.bgColor || '#FCFBF9';
         const title = shopHeader.querySelector('h2');
         const desc = shopHeader.querySelector('p');
         if (title) title.textContent = sectionConfigs.shop.title;
         if (desc) desc.textContent = sectionConfigs.shop.desc;
     }
+    if (shopSection) {
+        shopSection.style.backgroundColor = sectionConfigs.shop.bgColor || '#FCFBF9';
+    }
 
     // 5. Story Section
     const storySection = document.getElementById('about');
     if (storySection) {
+        storySection.style.backgroundColor = sectionConfigs.story.bgColor || '#EAE3DE';
         const tagline = storySection.querySelector('.hero-tagline');
         const title = storySection.querySelector('h2');
         const paragraphs = storySection.querySelectorAll('.story-content p');
@@ -1047,6 +1061,7 @@ function applySectionConfigurations() {
     // 6. Contact Section
     const contactSection = document.getElementById('contact');
     if (contactSection) {
+        contactSection.style.backgroundColor = sectionConfigs.contact.bgColor || '#EAE3DE';
         const cardTitle = contactSection.querySelector('.contact-info-card h2');
         const cardDesc = contactSection.querySelector('.contact-info-card p');
         const details = contactSection.querySelectorAll('.contact-detail-item span');
@@ -1124,6 +1139,14 @@ function loadCustomizeForm(sectionName) {
                     </div>
                 </div>
 
+                <div class="admin-form-group">
+                    <label>Section Background Color</label>
+                    <div class="admin-color-picker-wrapper">
+                        <input type="color" id="hero-bg-color" value="${config.bgColor || '#000000'}">
+                        <span class="admin-color-picker-label">${config.bgColor || '#000000'}</span>
+                    </div>
+                </div>
+
                 <div style="display: flex; gap: 15px; margin-top: 10px;">
                     <button type="submit" class="btn btn-primary" style="flex: 1; padding: 12px 0;">Apply Changes</button>
                     <button type="button" class="btn btn-secondary" onclick="resetSection('hero')" style="padding: 12px 20px; border-color: #d9534f; color: #d9534f;">Reset</button>
@@ -1158,7 +1181,7 @@ function loadCustomizeForm(sectionName) {
                         <input type="text" id="stat-1-num" value="${config.item1Num}" required>
                     </div>
                     <div class="admin-form-group">
-                        <label for="stat-1-lbl">Stat 1 Label</label>
+                        <label Dyn-label for="stat-1-lbl">Stat 1 Label</label>
                         <input type="text" id="stat-1-lbl" value="${config.item1Label}" required>
                     </div>
                 </div>
@@ -1213,6 +1236,13 @@ function loadCustomizeForm(sectionName) {
                     <label for="arr-desc-input">Description</label>
                     <textarea id="arr-desc-input" required>${config.desc}</textarea>
                 </div>
+                <div class="admin-form-group">
+                    <label>Section Background Color</label>
+                    <div class="admin-color-picker-wrapper">
+                        <input type="color" id="arr-bg-color" value="${config.bgColor || '#FCFBF9'}">
+                        <span class="admin-color-picker-label">${config.bgColor || '#FCFBF9'}</span>
+                    </div>
+                </div>
                 <div style="display: flex; gap: 15px; margin-top: 10px;">
                     <button type="submit" class="btn btn-primary" style="flex: 1; padding: 12px 0;">Apply Changes</button>
                     <button type="button" class="btn btn-secondary" onclick="resetSection('arrivals')" style="padding: 12px 20px; border-color: #d9534f; color: #d9534f;">Reset</button>
@@ -1229,6 +1259,13 @@ function loadCustomizeForm(sectionName) {
                 <div class="admin-form-group">
                     <label for="shop-desc-input">Description</label>
                     <textarea id="shop-desc-input" required>${config.desc}</textarea>
+                </div>
+                <div class="admin-form-group">
+                    <label>Section Background Color</label>
+                    <div class="admin-color-picker-wrapper">
+                        <input type="color" id="shop-bg-color" value="${config.bgColor || '#FCFBF9'}">
+                        <span class="admin-color-picker-label">${config.bgColor || '#FCFBF9'}</span>
+                    </div>
                 </div>
                 <div style="display: flex; gap: 15px; margin-top: 10px;">
                     <button type="submit" class="btn btn-primary" style="flex: 1; padding: 12px 0;">Apply Changes</button>
@@ -1274,6 +1311,14 @@ function loadCustomizeForm(sectionName) {
                     </div>
                 </div>
 
+                <div class="admin-form-group">
+                    <label>Section Background Color</label>
+                    <div class="admin-color-picker-wrapper">
+                        <input type="color" id="story-bg-color" value="${config.bgColor || '#EAE3DE'}">
+                        <span class="admin-color-picker-label">${config.bgColor || '#EAE3DE'}</span>
+                    </div>
+                </div>
+
                 <div style="display: flex; gap: 15px; margin-top: 10px;">
                     <button type="submit" class="btn btn-primary" style="flex: 1; padding: 12px 0;">Apply Changes</button>
                     <button type="button" class="btn btn-secondary" onclick="resetSection('story')" style="padding: 12px 20px; border-color: #d9534f; color: #d9534f;">Reset</button>
@@ -1312,6 +1357,14 @@ function loadCustomizeForm(sectionName) {
                 <div class="admin-form-group">
                     <label for="cont-form-desc-input">Form Description</label>
                     <textarea id="cont-form-desc-input" required>${config.formDesc}</textarea>
+                </div>
+
+                <div class="admin-form-group">
+                    <label>Section Background Color</label>
+                    <div class="admin-color-picker-wrapper">
+                        <input type="color" id="contact-bg-color" value="${config.bgColor || '#EAE3DE'}">
+                        <span class="admin-color-picker-label">${config.bgColor || '#EAE3DE'}</span>
+                    </div>
                 </div>
 
                 <div style="display: flex; gap: 15px; margin-top: 10px;">
@@ -1414,7 +1467,8 @@ function loadCustomizeForm(sectionName) {
                     desc: document.getElementById('hero-desc-input').value.trim(),
                     bgImage: bgImage,
                     btnBgColor: document.getElementById('hero-btn-bg').value,
-                    btnTextColor: document.getElementById('hero-btn-text').value
+                    btnTextColor: document.getElementById('hero-btn-text').value,
+                    bgColor: document.getElementById('hero-bg-color').value
                 };
             } else if (sectionName === 'stats') {
                 sectionConfigs.stats = {
@@ -1432,12 +1486,14 @@ function loadCustomizeForm(sectionName) {
             } else if (sectionName === 'arrivals') {
                 sectionConfigs.arrivals = {
                     title: document.getElementById('arr-title-input').value.trim(),
-                    desc: document.getElementById('arr-desc-input').value.trim()
+                    desc: document.getElementById('arr-desc-input').value.trim(),
+                    bgColor: document.getElementById('arr-bg-color').value
                 };
             } else if (sectionName === 'shop') {
                 sectionConfigs.shop = {
                     title: document.getElementById('shop-title-input').value.trim(),
-                    desc: document.getElementById('shop-desc-input').value.trim()
+                    desc: document.getElementById('shop-desc-input').value.trim(),
+                    bgColor: document.getElementById('shop-bg-color').value
                 };
             } else if (sectionName === 'story') {
                 let sideImg = sectionConfigs.story.img;
@@ -1462,7 +1518,8 @@ function loadCustomizeForm(sectionName) {
                     title: document.getElementById('story-title-input').value.trim(),
                     desc1: document.getElementById('story-desc1-input').value.trim(),
                     desc2: document.getElementById('story-desc2-input').value.trim(),
-                    img: sideImg
+                    img: sideImg,
+                    bgColor: document.getElementById('story-bg-color').value
                 };
             } else if (sectionName === 'contact') {
                 sectionConfigs.contact = {
@@ -1472,7 +1529,8 @@ function loadCustomizeForm(sectionName) {
                     phone: document.getElementById('cont-phone-input').value.trim(),
                     email: document.getElementById('cont-email-input').value.trim(),
                     formTitle: document.getElementById('cont-form-title-input').value.trim(),
-                    formDesc: document.getElementById('cont-form-desc-input').value.trim()
+                    formDesc: document.getElementById('cont-form-desc-input').value.trim(),
+                    bgColor: document.getElementById('contact-bg-color').value
                 };
             }
 
